@@ -747,6 +747,9 @@ body:has(#newsControls:not([hidden])) :is(#exploreArea,#areaTitle){top:calc(var(
 
 #actions #editionInfo{font-weight:550;padding:0 14px;gap:6px;color:#74f0dc;border:1px solid #37d4c348;background:#13323385;border-radius:22px}
 #editionInfo svg{width:16px}
+#actions #accountEntry{display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:650;text-decoration:none;background:var(--teal);color:#052421;height:40px;padding:0 20px;border-radius:12px;white-space:nowrap}
+#actions #accountEntry:hover{background:#7cf5e3}
+#actions #accountEntry:focus-visible{outline:2px solid white;outline-offset:3px}
 #about{max-width:min(410px,92vw);color:#e9f4ff;padding:24px 22px;border:1px solid #324553;background:#0e1b2c;border-radius:22px}
 #about::backdrop{background:#010811a6;backdrop-filter:blur(6px)}
 #about h2{font-size:19px;margin:0 0 16px}
@@ -757,6 +760,9 @@ body:has(#newsControls:not([hidden])) :is(#exploreArea,#areaTitle){top:calc(var(
 #mobile button{min-height:44px}
 #mobile button:focus-visible,#mobile button:active{color:var(--teal)}
 @media(max-width:759px){
+ #actions #accountEntry{height:34px;padding:0 13px;font-size:14px}
+ #actions:has(#accountEntry) #editionInfo{font-size:0;width:34px;height:34px;gap:0;padding:0}
+ #actions:has(#accountEntry) #editionInfo svg{width:19px}
  #actions #editionInfo{padding:0 10px;font-size:12px}
  #mobile button{width:25%}
 }

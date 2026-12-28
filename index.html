@@ -18,8 +18,8 @@
   <form id="search"><i data-icon="search"></i><input id="query" aria-label="搜索地点、事件" placeholder="搜索城市、街道、事件" autocomplete="off" maxlength="90"><button type="button" id="clear" aria-label="清空搜索" hidden data-icon="x"></button><kbd>/</kbd></form>
   <div class="glass" id="results" hidden></div>
  </div>
- <div id="actions">
- <button id="editionInfo" aria-haspopup="dialog" data-icon="circle-help">公开浏览版</button>
+ <div id="actions"><a id="accountEntry" rel="noreferrer" href="https://earth-online-production.up.railway.app/?auth=login">登录</a>
+ <button id="editionInfo" aria-label="公开浏览版说明" aria-haspopup="dialog" data-icon="circle-help">公开浏览版</button>
 </div>
 <dialog id="about" aria-labelledby="editionTitle">
  <form method="dialog">
@@ -27,7 +27,7 @@
   <h2 id="editionTitle">地球在线 · 公开浏览版</h2>
   <p>拖动地球，点彩色标记看视频。打开「全球新闻」后，点金色国家名阅读当地报道。</p>
   <p>本版收录截至 <time>2026年12月28日</time> 的精选内容。演示视频使用模拟地点和时间，部分媒体需从原站加载。</p>
-  <p>本页仅供浏览，不提供账号登录、发布或私聊。点「附近」可授权定位，位置筛选在浏览器内进行。在线底图会按视野向地图服务请求数据。</p>
+  <p>点「登录」进入地球在线完整版，使用原账号发布视频、添加好友和私聊。点「附近」可授权定位，位置筛选在浏览器内进行。在线底图会按视野向地图服务请求数据。</p>
   <div><a href="./demo/credits.html">演示影像与许可</a><a href="./credits.html">地图与开源许可</a></div>
  </form>
 </dialog>
