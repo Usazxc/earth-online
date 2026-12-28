@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN">
+<head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e18">
+<title>地球在线 Earth Online · 探索世界</title>
+<link rel="icon" href="./assets/logo.svg">
+<link rel="preload" href="./assets/night.jpg" as="image">
+<link rel="preload" href="./assets/terrain.jpg" as="image">
+<link rel="stylesheet" href="./site.css">
+<script type="module" src="./site.js"></script>
+</head>
+<body>
+<header id="top">
+ <button id="home" title="回到地球全景"><img src="./assets/logo.svg" alt=""><span>地球在线</span></button>
+ <div id="searchbox">
+  <form id="search"><i data-icon="search"></i><input id="query" aria-label="搜索地点、事件" placeholder="搜索城市、街道、事件" autocomplete="off" maxlength="90"><button type="button" id="clear" aria-label="清空搜索" hidden data-icon="x"></button><kbd>/</kbd></form>
+  <div class="glass" id="results" hidden></div>
+ </div>
+ <div id="actions"><a id="accountEntry" rel="noreferrer" href="https://earth-online-production.up.railway.app/?view=earth">完整版</a>
+ <button id="editionInfo" aria-label="公开浏览版说明" aria-haspopup="dialog" data-icon="circle-help">公开浏览版</button>
+</div>
+<dialog id="about" aria-labelledby="editionTitle">
+ <form method="dialog">
+  <button class="closeInfo" aria-label="关闭" data-icon="x"></button>
+  <h2 id="editionTitle">地球在线 · 公开浏览版</h2>
+  <p>拖动地球，点彩色标记看视频。打开「全球新闻」后，点金色国家名阅读当地报道。</p>
+  <p>本版收录截至 <time>2026年12月28日</time> 的精选内容。演示视频使用模拟地点和时间，部分媒体需从原站加载。</p>
+  <p>进入完整版即可观看用户公开视频。登录后还可以发布视频、添加好友和私聊。点「附近」可授权定位，位置筛选在浏览器内进行。在线底图会按视野向地图服务请求数据。</p>
+  <div><a href="./demo/credits.html">演示影像与许可</a><a href="./credits.html">地图与开源许可</a></div>
+ </form>
+</dialog>
+
+</header>
+<main id="stage" tabindex="0" aria-label="地球地图。用方向键移动，加减键缩放">
+ <canvas id="stars"></canvas><canvas id="sphere"></canvas><canvas id="satellite" aria-hidden="true" hidden></canvas><canvas id="atlas" aria-hidden="true"></canvas><div id="base"></div>
+ <div id="distance" hidden></div>
+ <div id="preview" role="status">区域概览 · 正在载入详细地图</div>
+ <div id="newsPins" hidden></div><div id="pins"></div><div id="me" hidden></div>
+ <div id="centerpin" data-icon="map-pin" hidden></div>
+</main>
+<div id="newsControls" class="glass" role="group" aria-label="地图新闻" hidden>
+ <button id="newsOpen" aria-pressed="false" aria-controls="newsPins" title="显示或隐藏国家新闻标签"><i data-icon="globe-2"></i>全球新闻</button>
+ <button id="newsList" aria-label="全球新闻列表" title="全球新闻列表" aria-haspopup="dialog" aria-controls="newsReader" data-icon="list" hidden><span>列表</span></button>
+</div>
+<dialog id="newsReader" aria-labelledby="newsTitle">
+ <section>
+  <header>
+   <div class="news-brand"><img src="./assets/logo.svg" alt="">地球在线<span data-icon="badge-check">官方发布</span><button data-icon="x" id="newsClose" aria-label="关闭全球新闻" autofocus></button></div>
+   <div class="news-title"><h2 id="newsTitle">全球新闻</h2><small id="newsCount" aria-live="polite"></small>
+    <label><select id="newsCountry" aria-label="选择新闻国家"></select><i data-icon="chevron-down"></i></label>
+   </div>
+   <div id="newsEdition"></div>
+   <div class="news-switches">
+    <div class="news-tools" role="tablist" aria-label="新闻类型">
+     <button id="newsVideos" role="tab" aria-selected="true" aria-controls="newsPanel" data-icon="square-play">视频</button>
+     <button id="newsArticles" role="tab" aria-selected="false" aria-controls="newsPanel" data-icon="list" tabindex="-1">文字新闻</button>
+    </div>
+    <div class="news-filters" id="newsFilters" hidden>
+     <button id="newsFind" type="button" aria-label="搜索新闻" aria-controls="newsSearch" aria-expanded="false" data-icon="search"></button>
+     <button id="newsSpaceX" type="button" aria-pressed="false" aria-label="只看 SpaceX" aria-controls="newsPanel" hidden>SpaceX</button>
+    </div>
+   </div>
+   <div id="newsSearch" hidden>
+    <input id="newsKeyword" type="search" maxlength="80" aria-label="搜索新闻关键词" placeholder="搜索新闻、地点或媒体" autocomplete="off" enterkeyhint="search">
+    <button id="newsReset" type="button">取消</button>
+   </div>
+  </header>
+  <div id="newsPanel" role="tabpanel" aria-labelledby="newsVideos">
+   <div id="newsStories"></div>
+   <div id="newsWatch" hidden>
+    <nav aria-label="新闻导航">
+     <button id="newsBack" data-icon="arrow-left">返回列表</button>
+     <span id="newsPosition"></span>
+     <button id="newsPrev" data-icon="chevron-left" aria-label="上一条"></button>
+     <button id="newsNext" data-icon="chevron-right" aria-label="下一条"></button>
+    </nav>
+    <div id="newsScreen"></div>
+    <article id="newsCaption"></article>
+   </div>
+  </div>
+ </section>
+</dialog>
+<aside id="feed" class="glass">
+ <div id="feed-head"><h1><i data-icon="radio"></i>现场动态</h1><span id="demo" hidden title="示例包含历史授权素材，时间与事件为模拟">演示数据</span>
+ <button id="watchFeed" title="全屏看当前列表" aria-label="全屏看当前列表" data-icon="fullscreen" hidden><span>全屏看</span></button>
+ <button id="collapse" aria-label="收起现场动态" title="收起现场动态" data-icon="panel-left-close"></button></div>
+ <div id="filters">
+  <button id="filter" data-icon="layout-grid"><span>全部分类</span><i data-icon="chevron-down"></i></button>
+  <button id="period" data-icon="clock"><span>全部时间</span><i data-icon="chevron-down"></i></button>
+ </div>
+ <div class="glass pop" id="options" hidden></div>
+ <div id="stream"></div>
+ <div id="feedfooter"><span id="stats" role="status"></span><button data-icon="arrow-down-up" id="sort" title="按时间或热度排序">最新优先</button></div>
+</aside>
+<button id="expand" data-icon="radio" class="glass">现场动态</button>
+<button class="glass" id="postFilter" title="显示全部来源" aria-label="取消视频筛选，显示全部来源" hidden><span>视频</span><i data-icon="x"></i></button>
+<div id="tools">
+ <button id="reset" class="glass" aria-label="回到全球" title="回到全球"><span>N</span><svg viewBox="0 0 24 28" width="20" height="24"><path fill="#ff696e" d="M12 0L5 15l7-3 7 3Z"/><path fill="#dce5f5" d="M12 28 5 15l7 2 7-2Z"/></svg></button>
+ <button id="layers" class="glass" data-icon="layers" title="地图图层" aria-label="地图图层" aria-controls="layerPanel" aria-expanded="false"></button>
+ <div class="glass"><button id="in" data-icon="plus" title="放大地图" aria-label="放大地图"></button><button id="out" data-icon="minus" title="缩小地图" aria-label="缩小地图"></button></div>
+ <button id="locate" class="glass locate" data-icon="locate-fixed" title="看我附近" aria-label="看我附近"></button>
+</div>
+<section id="layerPanel" class="glass" aria-label="地图图层" hidden>
+ <header><b>地图图层</b><button id="closeLayers" aria-label="关闭图层" data-icon="x"></button></header>
+ <div class="projection"><button data-projection="auto" data-icon="earth">三维地球</button><button data-projection="flat" data-icon="globe">二维地图</button></div>
+ <div class="baseStyles">
+  <button data-style="dark"><i></i>深色</button><button data-style="standard"><i></i>标准</button><button data-style="satellite"><i></i>卫星</button>
+ </div>
+ <p id="layerStatus" role="status"></p>
+ <label>自然昼夜<input type="checkbox" id="solar"></label>
+ <label>空闲时自转<input type="checkbox" id="spin"></label>
+ <label>轻量模式<input type="checkbox" id="lite"></label>
+</section>
+<button id="exploreArea" class="glass" data-icon="compass" hidden><span>探索此区域</span></button>
+<div id="areaTitle" hidden><span></span><button data-icon="x" aria-label="关闭区域名称"></button></div>
+<div id="mobile-scope">
+ <button id="scopeToggle" class="glass" type="button" aria-label="地图范围：全球" aria-expanded="false" aria-controls="scopeChoices" data-icon="earth"><span>全球</span><i data-icon="chevron-down"></i></button>
+ <div id="scopeChoices" class="glass" role="group" aria-label="选择地图范围" hidden></div>
+</div>
+<div id="scales" class="glass"></div>
+<div id="radii" class="glass" hidden></div>
+<div id="picker" class="glass" hidden><p>拖动地图或搜索地点，将事发位置对准图钉</p><button id="exitPick">取消</button><button id="okPick" class="primary">确认地点</button></div>
+<div id="credits"><a target="_blank" rel="noopener" href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory</a><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener" class="ne"> · Natural Earth</a><span><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></span></div>
+<button id="offline" hidden>街道底图连接失败 · 重试</button>
+<div id="mobile">
+<button class="locate" data-icon="locate-fixed">附近</button>
+<button id="backEarth" data-icon="earth">全球</button>
+<button id="findPlace" data-icon="search">搜索</button>
+<button id="playFeed" data-icon="fullscreen">全屏看</button></div>
+<div id="mask" hidden></div>
+<aside class="glass" id="details" aria-label="事件详情" hidden></aside>
+<dialog id="watch" aria-label="全屏视频">
+ <div id="watchScene">
+  <div id="watchMedia"></div>
+  <div id="watchCaption"></div>
+ </div>
+ <header>
+  <button id="watchBack" autofocus data-icon="arrow-left" aria-label="返回地图" title="返回地图"></button>
+  <div><b id="watchScope"></b><span id="watchPosition" aria-live="polite" aria-atomic="true"></span></div>
+  <button id="watchShare" data-icon="share-2" aria-label="分享当前视频" title="分享"></button>
+ </header>
+ <nav aria-label="切换视频">
+  <button id="watchPrev" data-icon="chevron-up" aria-label="上一条" title="上一条"></button>
+  <button id="watchNext" data-icon="chevron-down" aria-label="下一条" title="下一条"></button>
+ </nav>
+ <div id="watchBar"></div>
+ <div id="watchNotice" role="status" hidden></div>
+</dialog>
+<dialog id="prompt"></dialog>
+<dialog id="locationHelp" aria-labelledby="locationTitle" aria-describedby="locationHint">
+ <form method="dialog">
+  <button value="close" aria-label="关闭定位提示" data-icon="x"></button>
+  <h2 id="locationTitle">查看附近</h2>
+  <p id="locationHint"></p>
+  <div><button value="pick" data-icon="map-pin">地图选点</button><button class="primary" value="retry" data-icon="locate-fixed">重新定位</button></div>
+ </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 来浏览地球、观看视频和阅读新闻。</noscript>
+</body></html>
