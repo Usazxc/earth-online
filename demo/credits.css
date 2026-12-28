@@ -1,0 +1,17 @@
+:root { color-scheme:dark; font:16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; background:#070f1b; color:#dce8fa }
+* { box-sizing:border-box }
+body { margin:0 }
+main { max-width:55rem; padding:clamp(1.1rem,5vw,3rem); margin:auto }
+.home { font-size:.95rem; font-weight:600 }
+h1 { font-size:clamp(1.75rem,5vw,2.25rem); margin:1.4rem 0 .6rem; letter-spacing:-.02em }
+header { padding-bottom:1.2rem }
+p { margin:.7rem 0; font-size:.93rem; color:#acbdd1 }
+h2 { font-size:1.12rem; margin:0 0 .45rem; color:#f0f6ff }
+a { color:#58ded1; text-decoration:none; overflow-wrap:anywhere }
+a:hover, a:focus-visible { text-decoration:underline }
+section { border-top:1px solid #283548; padding:1.25rem 0; scroll-margin-top:1rem }
+section:target { border-color:#58ded1; background:linear-gradient(#123348, transparent); padding:1.25rem; margin-inline:-1.25rem }
+div { color:#99adc4; font-size:.9rem }
+div + div { margin-top:.6rem }
+strong a { color:#d7e3f5 }
+small { display:inline-block; margin-left:.3em; color:#a4b7c9 }
